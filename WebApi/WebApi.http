@@ -1,0 +1,27 @@
+@host = http://localhost:5021
+
+GET {{host}}/api/country?pageNumber=1&pageSize=10
+
+###
+POST {{host}}/api/country
+Content-Type: application/json
+
+{ "name": "Tajikistan" }
+
+###
+POST {{host}}/api/city
+Content-Type: application/json
+
+{ "name": "Dushanbe", "population": 1200000, "countryId": 1 }
+
+###
+POST {{host}}/api/person
+Content-Type: application/json
+
+{ "name": "Ali", "age": 20, "cityId": 1 }
+
+###
+GET {{host}}/api/city/country/1
+
+###
+GET {{host}}/api/person/city/1
